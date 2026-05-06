@@ -13,7 +13,8 @@ class FewShotPosts:
             df = pd.json_normalize(posts)
 
             df["length"] = df["line_count"].apply(self.length)
-
+            all_tags = df['tags'].apply(lambda x:x).sum()
+            self.unique_tags = set(list(all_tags))
             self.df = df
 
     def length(self,line_count):
